@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #F6F8FB; color: #0F172A; }
+.prose-lesson h1 { font-size: 1.5rem; font-weight: 700; color: #0B1F3A; margin: 0.5rem 0 1rem; }
+.prose-lesson h2 { font-size: 1.15rem; font-weight: 600; color: #0B1F3A; margin: 1.25rem 0 0.5rem; }
+.prose-lesson p { margin: 0.5rem 0; line-height: 1.7; }
+.prose-lesson ul, .prose-lesson ol { margin: 0.5rem 0 0.5rem 1.4rem; line-height: 1.8; }
+.prose-lesson ul { list-style: disc; }
+.prose-lesson ol { list-style: decimal; }
+.prose-lesson blockquote { border-left: 4px solid #C8961E; background: #FDF8EC; padding: 0.5rem 1rem; margin: 1rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+.prose-lesson code { background: #EEF2F8; padding: 0.1rem 0.35rem; border-radius: 0.25rem; }
+@media print { aside, .no-print { display: none !important; } main { padding: 0 !important; } }

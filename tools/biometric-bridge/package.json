@@ -1,0 +1,8 @@
+{
+  "name": "kilelo-biometric-bridge",
+  "version": "1.0.0",
+  "description": "Reads punches from ZKTeco (K40 etc.) devices on the school LAN and pushes them to Kilelo",
+  "main": "bridge.js",
+  "scripts": { "start": "node bridge.js" },
+  "dependencies": { "node-zklib": "^1.3.0" }
+}

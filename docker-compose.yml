@@ -1,0 +1,30 @@
+# Run everything: docker compose up -d --build   then seed demo data (optional):
+#   docker compose exec api npx ts-node src/db/seed.ts
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kilelo
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/kilelo
+    ports: ["4000:4000"]
+    volumes: [uploads:/app/uploads]
+    depends_on: [db]
+    restart: unless-stopped
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000/api
+    ports: ["3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  pgdata:
+  uploads:
